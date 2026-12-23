@@ -4,7 +4,13 @@ import time
 import zenoh
 
 ZENOH_FOG_ROUTER = "tcp/127.0.0.1:7447"
-ALLOWED_PARTICIPANTS = {"part1", "part2", "part3"}
+ALLOWED_PARTICIPANTS = {
+    "Numeric",
+    "SampleArray",
+    "HeartBeat",
+    "DeviceIdentity",
+    "PatientAlert",
+}
 CLOUD_KEY = "fog/bundle"
 BUNDLE_INTERVAL_SEC = 3
 
@@ -13,13 +19,12 @@ bundle = {}
 
 def on_sample(sample):
     key = str(sample.key_expr)  # "domain10/rt/part1"
-    if "/" not in key:
+    if not key.startswith("domain") or "/" not in key:
         return
 
     domain, topic = key.split("/", 1)
 
-    # Filtro rápido: solo los 3 participants que te interesan
-    if not any(p in topic for p in ALLOWED_PARTICIPANTS):
+    if topic not in ALLOWED_PARTICIPANTS:
         return
 
     raw = bytes(sample.payload)
