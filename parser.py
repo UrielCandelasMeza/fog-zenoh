@@ -1,7 +1,6 @@
 from dataclasses import dataclass, field
 
-from pycdr2 import IdlStruct
-from pycdr2.decorator import mutable
+from pycdr2 import IdlStruct, mutable
 from pycdr2.types import float32, int32, sequence, uint32
 
 
