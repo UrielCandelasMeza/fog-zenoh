@@ -32,11 +32,17 @@ def _parse_emheader_fields(raw: bytes) -> dict[int, bytes]:
             size = 4
         elif lc == 3:
             size = 8
-        elif lc in (4, 5):
+        elif lc in (4, 5, 6, 7):
             if pos + 4 > len(raw):
                 break
-            (size,) = struct.unpack_from("<I", raw, pos)
+            (next_int,) = struct.unpack_from("<I", raw, pos)
             pos += 4
+            if lc == 4 or lc == 5:
+                size = next_int
+            elif lc == 6:
+                size = next_int * 4  # sequence<float>: N elementos de 4 bytes
+            elif lc == 7:
+                size = next_int * 8
         else:
             break
 
