@@ -41,7 +41,7 @@ def main():
 
     with zenoh.open(conf) as session:
         # 1. Suscriptor local para leer todos los domains desde zenohd
-        sub = session.declare_subscriber("domain*/**", on_sample)
+        sub = session.declare_subscriber("**", on_sample)
         # 2. Publicador hacia la clave que consumirá el Cloud
         pub = session.declare_publisher(CLOUD_KEY)
 
