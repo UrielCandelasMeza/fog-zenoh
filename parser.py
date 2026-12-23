@@ -2,10 +2,7 @@ import struct
 
 
 def _read_str(buf: bytes) -> str:
-    if len(buf) < 4:
-        return ""
-    (length,) = struct.unpack_from("<I", buf, 0)
-    return buf[4 : 4 + max(length - 1, 0)].decode("utf-8", errors="ignore")
+    return buf.rstrip(b"\x00").decode("utf-8", errors="ignore")
 
 
 def _parse_time(buf: bytes) -> dict | None:
@@ -20,7 +17,6 @@ def _parse_emheader_fields(raw: bytes) -> dict[int, bytes]:
     fields: dict[int, bytes] = {}
     if len(raw) < 8:
         return fields
-    # 0..2: encapsulation (0x000b = PL_CDR2_LE), 2..4: options, 4..8: DHEADER
     pos = 8
     while pos + 4 <= len(raw):
         (emhdr,) = struct.unpack_from("<I", raw, pos)
@@ -45,7 +41,8 @@ def _parse_emheader_fields(raw: bytes) -> dict[int, bytes]:
             break
 
         fields[member_id] = raw[pos : pos + size]
-        pos = (pos + size + 3) & ~3
+        pos += size
+        pos = (pos + 3) & ~3
     return fields
 
 
