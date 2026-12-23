@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from pycdr2 import IdlStruct, mutable
+from pycdr2 import IdlStruct
 from pycdr2.types import float32, int32, sequence, uint32
 
 
@@ -11,49 +11,41 @@ class Time(IdlStruct, typename="ice::Time_t"):
 
 
 @dataclass
-@mutable
 class HeartBeat(IdlStruct, typename="ice::HeartBeat"):
-    unique_device_identifier: str = field(metadata={"id": 0})
-    type: str = field(metadata={"id": 1})
+    unique_device_identifier: str
+    type: str
 
 
 @dataclass
-@mutable
 class PatientAlert(IdlStruct, typename="ice::Alert"):
-    unique_device_identifier: str = field(metadata={"id": 0})
-    identifier: str = field(metadata={"id": 1})
-    text: str = field(metadata={"id": 2})
+    unique_device_identifier: str
+    identifier: str
+    text: str
 
 
 @dataclass
-@mutable
 class Numeric(IdlStruct, typename="ice::Numeric"):
-    unique_device_identifier: str = field(metadata={"id": 0})
-    metric_id: str = field(metadata={"id": 1})
-    vendor_metric_id: str = field(default="", metadata={"id": 2})
-    instance_id: int32 = field(default=0, metadata={"id": 3})
-    unit_id: str = field(default="", metadata={"id": 4})
-    value: float32 = field(default=0.0, metadata={"id": 5})
-    device_time: Time = field(default_factory=lambda: Time(0, 0), metadata={"id": 6})
-    presentation_time: Time = field(
-        default_factory=lambda: Time(0, 0), metadata={"id": 7}
-    )
+    unique_device_identifier: str
+    metric_id: str
+    vendor_metric_id: str = ""
+    instance_id: int32 = 0
+    unit_id: str = ""
+    value: float32 = 0.0
+    device_time: Time = field(default_factory=lambda: Time(0, 0))
+    presentation_time: Time = field(default_factory=lambda: Time(0, 0))
 
 
 @dataclass
-@mutable
 class SampleArray(IdlStruct, typename="ice::SampleArray"):
-    unique_device_identifier: str = field(metadata={"id": 0})
-    metric_id: str = field(metadata={"id": 1})
-    vendor_metric_id: str = field(default="", metadata={"id": 2})
-    instance_id: int32 = field(default=0, metadata={"id": 3})
-    unit_id: str = field(default="", metadata={"id": 4})
-    frequency: int32 = field(default=0, metadata={"id": 5})
-    values: sequence[float32] = field(default_factory=list, metadata={"id": 6})
-    device_time: Time = field(default_factory=lambda: Time(0, 0), metadata={"id": 7})
-    presentation_time: Time = field(
-        default_factory=lambda: Time(0, 0), metadata={"id": 8}
-    )
+    unique_device_identifier: str
+    metric_id: str
+    vendor_metric_id: str = ""
+    instance_id: int32 = 0
+    unit_id: str = ""
+    frequency: int32 = 0
+    values: sequence[float32] = field(default_factory=list)
+    device_time: Time = field(default_factory=lambda: Time(0, 0))
+    presentation_time: Time = field(default_factory=lambda: Time(0, 0))
 
 
 TOPIC_MODELS = {
