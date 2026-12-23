@@ -3,6 +3,8 @@ import time
 
 import zenoh
 
+from parser import parse_openice
+
 ZENOH_FOG_ROUTER = "tcp/127.0.0.1:7447"
 ALLOWED_PARTICIPANTS = {
     "Numeric",
@@ -18,25 +20,26 @@ bundle = {}
 
 
 def on_sample(sample):
-    key = str(sample.key_expr)  # "domain10/rt/part1"
+    key = str(sample.key_expr)
     if not key.startswith("domain") or "/" not in key:
         return
 
     domain, topic = key.split("/", 1)
-
     if topic not in ALLOWED_PARTICIPANTS:
         return
 
-    raw = bytes(sample.payload)
-    try:
-        value = raw.decode("utf-8", errors="ignore").strip("\x00")
-    except Exception:
-        value = raw.hex()
+    parsed = parse_openice(topic, bytes(sample.payload))
+    udi = parsed.get("unique_device_identifier")
 
-    bundle.setdefault(domain, {})[topic] = value
+    # (Opcional) filtrar solo los 3 participants/dispositivos que te interesan:
+    # if udi not in ALLOWED_UDIS:
+    #     return
 
-    # Log en consola de cada participant recibido
-    print(f"[LOG] {domain} | {topic} -> {value}")
+    bundle.setdefault(domain, {}).setdefault(topic, {})
+    subkey = parsed.get("metric_id") or udi or "latest"
+    bundle[domain][topic][subkey] = parsed
+
+    print(f"[LOG] {domain} | {topic} -> {parsed}")
 
 
 def main():

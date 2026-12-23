@@ -24,7 +24,20 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "eclipse-zenoh" },
+    { name = "pycdr2" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "eclipse-zenoh", specifier = ">=1.10.2" }]
+requires-dist = [
+    { name = "eclipse-zenoh", specifier = ">=1.10.2" },
+    { name = "pycdr2", specifier = ">=1.0.0" },
+]
+
+[[package]]
+name = "pycdr2"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/a0/f3915b7e0c073789a1b01967ebfcfb4491b8b09bd17b671529495f537ecb/pycdr2-1.0.0.tar.gz", hash = "sha256:e2b34aff7e9a536de7b4a2e367d154460d19b6319c1d1d5e068218b0dd539f7c", size = 45986, upload-time = "2022-12-16T12:29:36.124Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/20/2f/13f6562950dbbc9d8b0f2303990dca507e250be3bdaa64ba160fa3d38e54/pycdr2-1.0.0-py3-none-any.whl", hash = "sha256:963e47351128804024dc931deaa3c4f6aea7f3d667ca8d02f61a8fd8411b7fba", size = 53456, upload-time = "2022-12-16T12:29:33.97Z" },
+]
